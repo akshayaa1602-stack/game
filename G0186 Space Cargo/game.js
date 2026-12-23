@@ -54,9 +54,64 @@ function updateAndDrawStars() {
     }
 }
 
+const player = {
+    x: canvas.width / 2,
+    y: canvas.height - 80,
+    width: 44,
+    height: 52,
+    speed: 5
+};
+
+function drawSpaceship(ship) {
+    ctx.save();
+    ctx.translate(ship.x, ship.y);
+
+    // Thruster glow
+    const thruster = ctx.createRadialGradient(0, ship.height / 2 + 4, 2, 0, ship.height / 2 + 6, 16);
+    thruster.addColorStop(0, "rgba(110, 210, 255, 0.95)");
+    thruster.addColorStop(0.5, "rgba(64, 140, 255, 0.5)");
+    thruster.addColorStop(1, "rgba(64, 140, 255, 0)");
+    ctx.fillStyle = thruster;
+    ctx.beginPath();
+    ctx.arc(0, ship.height / 2 + 6, 16, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Wings
+    ctx.fillStyle = "#3a5699";
+    ctx.beginPath();
+    ctx.moveTo(-ship.width / 2, ship.height / 2 - 4);
+    ctx.lineTo(0, -ship.height / 2 + 12);
+    ctx.lineTo(ship.width / 2, ship.height / 2 - 4);
+    ctx.lineTo(0, ship.height / 2 - 12);
+    ctx.closePath();
+    ctx.fill();
+
+    // Main hull
+    ctx.fillStyle = "#dbe6ff";
+    ctx.strokeStyle = "#8aa4ff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -ship.height / 2);
+    ctx.lineTo(ship.width / 3, ship.height / 2 - 2);
+    ctx.lineTo(0, ship.height / 2 - 10);
+    ctx.lineTo(-ship.width / 3, ship.height / 2 - 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Cockpit
+    ctx.fillStyle = "#5ec8ff";
+    ctx.beginPath();
+    ctx.ellipse(0, -4, 5, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+}
+
 function drawGameScreen() {
     drawSpaceBackground();
     updateAndDrawStars();
+    drawSpaceship(player);
 
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 36px system-ui, sans-serif";
